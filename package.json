@@ -1,0 +1,55 @@
+{
+  "name": "ecommerce-platform-ddd-cqrs-es",
+  "version": "1.0.0",
+  "description": "E-commerce platform built with DDD, CQRS, Event Sourcing, and RabbitMQ",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run start:all",
+    "start:gateway": "node --trace-deprecation dist/services/api-gateway/index.js",
+    "start:all": "concurrently --kill-others --kill-others-on-fail --handle-input --names gateway \"npm run start:gateway\"",
+    "dev": "npm run dev:all",
+    "dev:gateway": "tsx watch src/services/api-gateway/index.ts --trace-deprecation",
+    "dev:all": "concurrently --kill-others --kill-others-on-fail --handle-input --names gateway \"npm run dev:gateway\"",
+    "lint": "eslint src --ext .ts",
+    "test": "jest"
+  },
+  "keywords": [
+    "ddd",
+    "cqrs",
+    "event-sourcing",
+    "ecommerce",
+    "rabbitmq"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jest": "^29.5.11",
+    "@types/jsonwebtoken": "^9.0.5",
+    "@types/morgan": "^1.9.9",
+    "@types/node": "^20.10.6",
+    "@types/uuid": "^9.0.7",
+    "@typescript-eslint/eslint-plugin": "^6.16.0",
+    "@typescript-eslint/parser": "^6.16.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.1.0",
+    "http-proxy-middleware": "^2.0.9",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "uuid": "^9.0.1",
+    "zod": "^3.22.4"
+  }
+}
